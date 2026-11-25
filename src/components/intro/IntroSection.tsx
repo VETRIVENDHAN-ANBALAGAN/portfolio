@@ -91,6 +91,28 @@ export function IntroSection() {
 
           {/* Right Column: Editorial Manifesto & Pillars */}
           <div className="lg:col-span-7 flex flex-col justify-between">
+            {/* Studio Micro-stats Strip */}
+            <div className="grid grid-cols-3 gap-6 p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-12">
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#171717] font-sora">
+                  4 Pillars
+                </p>
+                <p className="text-xs text-[#737373] mt-1">Brand to Software</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#F26A32] font-sora">
+                  100%
+                </p>
+                <p className="text-xs text-[#737373] mt-1">Bespoke Code</p>
+              </div>
+              <div>
+                <p className="text-2xl sm:text-3xl font-extrabold text-[#171717] font-sora">
+                  Sub-1s
+                </p>
+                <p className="text-xs text-[#737373] mt-1">Speed Focused</p>
+              </div>
+            </div>
+
             <div className="mb-16">
               <p className="text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#171717] font-sora leading-[1.2] mb-8">
                 We&apos;re a bunch of creative minds, designers and developers who
