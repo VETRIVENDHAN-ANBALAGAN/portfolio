@@ -1,0 +1,39 @@
+<svg width="800" height="520" viewBox="0 0 800 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="520" rx="16" fill="#F8F8F8"/>
+  <rect x="24" y="24" width="752" height="472" rx="12" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="1"/>
+  
+  <!-- Browser Chrome / Bar -->
+  <rect x="24" y="24" width="752" height="48" rx="12" fill="#FAFAFA" stroke="#E5E5E5" stroke-width="1"/>
+  <circle cx="52" cy="48" r="5" fill="#E5E5E5"/>
+  <circle cx="70" cy="48" r="5" fill="#E5E5E5"/>
+  <circle cx="88" cy="48" r="5" fill="#E5E5E5"/>
+  <rect x="200" y="38" width="400" height="20" rx="6" fill="#F0F0F0"/>
+  <text x="400" y="52" font-family="system-ui, sans-serif" font-size="10" fill="#888" text-anchor="middle">hypercart-studio.vercel.app</text>
+
+  <!-- Editorial E-commerce Layout -->
+  <rect x="56" y="100" width="320" height="360" rx="12" fill="#F3F3F3"/>
+  <circle cx="216" cy="240" r="80" fill="#F26A32" fill-opacity="0.12"/>
+  <rect x="136" y="170" width="160" height="180" rx="8" fill="#171717"/>
+  <text x="216" y="270" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">AERO 01</text>
+  
+  <text x="410" y="130" font-family="sans-serif" font-size="11" font-weight="600" fill="#F26A32" letter-spacing="1.5">HYPERCART FLAGSHIP</text>
+  <text x="410" y="170" font-family="sans-serif" font-size="28" font-weight="800" fill="#171717">Aerodynamic Knit Jacket</text>
+  <text x="410" y="205" font-family="sans-serif" font-size="18" font-weight="600" fill="#737373">₹ 14,800 INR</text>
+  
+  <!-- Specs grid -->
+  <rect x="410" y="235" width="320" height="1" fill="#E5E5E5"/>
+  <text x="410" y="260" font-family="sans-serif" font-size="12" fill="#737373">Performance Matrix:</text>
+  <rect x="410" y="275" width="100" height="28" rx="6" fill="#F3F3F3"/>
+  <text x="460" y="293" font-family="sans-serif" font-size="11" font-weight="600" fill="#171717" text-anchor="middle">0.6s Load Time</text>
+  <rect x="520" y="275" width="100" height="28" rx="6" fill="#F3F3F3"/>
+  <text x="570" y="293" font-family="sans-serif" font-size="11" font-weight="600" fill="#171717" text-anchor="middle">Stripe Custom</text>
+  
+  <!-- Add to bag button -->
+  <rect x="410" y="340" width="280" height="48" rx="10" fill="#171717"/>
+  <text x="550" y="370" font-family="sans-serif" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="middle">Instant Checkout — One Click</text>
+
+  <!-- Live badge -->
+  <rect x="640" y="96" width="90" height="24" rx="12" fill="#FFF2EC" stroke="#F26A32" stroke-width="1"/>
+  <circle cx="654" cy="108" r="4" fill="#F26A32"/>
+  <text x="690" y="112" font-family="sans-serif" font-size="10" font-weight="700" fill="#F26A32" text-anchor="middle">LIVE DEMO</text>
+</svg>
