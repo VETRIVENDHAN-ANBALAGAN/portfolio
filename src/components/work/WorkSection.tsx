@@ -4,14 +4,13 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { projectsData, ProjectItem } from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MagneticDualHeading } from "@/components/ui/MagneticDualHeading";
 import { ProjectModal } from "@/components/work/ProjectModal";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   UnderlineScribble,
   FlowingWavyStroke,
-  StarburstDoodle,
-  CurvedArrow,
 } from "@/components/ui/Scribbles";
 
 export function WorkSection() {
@@ -57,16 +56,24 @@ export function WorkSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20">
           <div className="relative">
-            <SectionHeader
-              kicker="Selected Work"
-              title="Less talking. More making."
-              subtitle="An editorial showcase of digital products, brand identities, and custom software engineered for ambitious founders."
-              className="mb-0"
-            />
-            <UnderlineScribble className="max-w-xs -mt-2 mb-4 hidden sm:block" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
+              Selected Portfolio
+            </div>
+
+            <div className="mb-4">
+              <MagneticDualHeading as="h2" className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-sora leading-tight">
+                Less talking. More making.
+              </MagneticDualHeading>
+            </div>
+
+            <p className="text-base sm:text-lg text-[#737373] max-w-xl font-inter leading-relaxed">
+              An editorial showcase of digital products, brand identities, and custom software engineered for ambitious founders.
+            </p>
+            <UnderlineScribble className="max-w-xs mt-2 hidden sm:block" />
           </div>
 
-          {/* Filter Pills with ample space */}
+          {/* Filter Pills */}
           <div className="mt-8 md:mt-0 flex flex-wrap gap-2.5 items-center">
             {categories.map((cat) => (
               <button

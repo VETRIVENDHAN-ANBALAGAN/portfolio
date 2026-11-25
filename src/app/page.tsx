@@ -1,10 +1,12 @@
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { ShowcaseMarquee } from "@/components/showcase/ShowcaseMarquee";
 import { IntroSection } from "@/components/intro/IntroSection";
 import { ServicesSection } from "@/components/services/ServicesSection";
 import { WorkSection } from "@/components/work/WorkSection";
 import { ProcessSection } from "@/components/process/ProcessSection";
 import { TeamSection } from "@/components/team/TeamSection";
+import { FAQSection } from "@/components/faq/FAQSection";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Footer } from "@/components/footer/Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
@@ -18,8 +20,13 @@ export default function Home() {
       {/* Navigation */}
       <Navbar />
 
-      {/* SECTION 01 — HERO */}
+      {/* SECTION 01 — HERO (Dedicated 1st Scroll) */}
       <HeroSection />
+
+      {/* SHOWCASE REEL (Two26-inspired Visual Proof Marquee) */}
+      <div id="showcase">
+        <ShowcaseMarquee />
+      </div>
 
       {/* SECTION 02 — INTRODUCTION */}
       <IntroSection />
@@ -36,10 +43,13 @@ export default function Home() {
       {/* SECTION 06 — THE TEAM */}
       <TeamSection />
 
-      {/* SECTION 07 — CONTACT */}
+      {/* SECTION 07 — WITTY FAQ & COFFEE MACHII CAMEO */}
+      <FAQSection />
+
+      {/* SECTION 08 — CONTACT */}
       <ContactSection />
 
-      {/* SECTION 08 — FOOTER */}
+      {/* SECTION 09 — FOOTER & KINETIC WORDMARK */}
       <Footer />
     </main>
   );

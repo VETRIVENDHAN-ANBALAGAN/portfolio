@@ -5,6 +5,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { MachiiCharacter } from "@/components/character/MachiiCharacter";
+import { MagneticDualHeading } from "@/components/ui/MagneticDualHeading";
+import { EditorialPill } from "@/components/ui/EditorialPill";
 import {
   UnderlineScribble,
   FlowingWavyStroke,
@@ -47,48 +49,59 @@ export function HeroSection() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto z-10"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Simple, Bold, Witty Text (Not text-filled, scroll-focused) */}
+          {/* Left Column: Bold, Witty, Passionate Text */}
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Quirky Kicker Badge */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase mb-8 font-sora"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase mb-6 font-sora"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Independent Creative & Tech Studio</span>
+              <span>Independent Creative & Technology Studio</span>
             </motion.div>
 
-            {/* Main Punchy Headline */}
+            {/* Magnetic Dual-Layer Headline */}
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative mb-6"
             >
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-[#171717] font-sora leading-[1.05]">
-                Got an idea? <br />
-                <span className="relative inline-block text-[#171717]">
-                  Let&apos;s make it happen.
+              <MagneticDualHeading as="h1" className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-sora leading-[1.05]">
+                Got an ambitious idea? <br />
+                <span className="relative inline-block">
+                  Let&apos;s make it undeniable.
                   <UnderlineScribble className="absolute -bottom-3 left-0" />
                 </span>
-              </h1>
+              </MagneticDualHeading>
             </motion.div>
 
-            {/* Witty, Concise Subline (Keeping it simple & punchy) */}
+            {/* Quirky & Passionate Subline */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.2 }}
-              className="text-lg sm:text-2xl text-[#737373] leading-relaxed max-w-xl mb-10 font-inter font-normal"
+              className="text-base sm:text-xl text-[#737373] leading-relaxed max-w-xl mb-8 font-inter font-normal"
             >
-              We turn ambitious ideas into brands, digital experiences and
-              software that actually work.{" "}
-              <span className="text-[#171717] font-medium">
-                No 40-slide corporate decks, no fluff.
+              Ideas are cheap. Everyone with a hot shower has five of them. Turning those ideas into silky, sub-second digital reality that converts strangers into paying fans?{" "}
+              <span className="text-[#171717] font-semibold">
+                That&apos;s where we get dangerously obsessive.
               </span>
             </motion.p>
+
+            {/* Inline Editorial Pill Stickers */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="flex flex-wrap items-center gap-2 mb-8"
+            >
+              <EditorialPill rotate={-2}>Allergic to corporate fluff</EditorialPill>
+              <EditorialPill rotate={1.5}>60fps or we riot</EditorialPill>
+              <EditorialPill rotate={-1}>Sub-second load times or bust</EditorialPill>
+            </motion.div>
 
             {/* Clean Magnetic CTAs */}
             <motion.div
@@ -132,7 +145,7 @@ export function HeroSection() {
       {/* Compelling, Scroll-Focused 1st Screen Footer Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 pt-4">
         <a
-          href="#intro"
+          href="#showcase"
           className="group inline-flex items-center justify-between w-full py-4 px-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#F26A32]/40 transition-all shadow-xs hover:shadow-md"
         >
           <div className="flex items-center gap-3">
@@ -143,14 +156,14 @@ export function HeroSection() {
               <p className="text-xs sm:text-sm font-bold text-[#171717] font-sora">
                 Scroll to see what we actually do &bull;{" "}
                 <span className="text-[#737373] font-normal">
-                  (Or just judge our taste)
+                  (Or just judge our taste in typography)
                 </span>
               </p>
             </div>
           </div>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#F26A32]">
-            <span>Explore The Studio</span>
+            <span>Explore The Proof Reel</span>
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </div>
         </a>

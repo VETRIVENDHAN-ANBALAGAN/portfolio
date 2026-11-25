@@ -2,13 +2,13 @@
 
 import React, { useState, useRef } from "react";
 import { servicesData, ServiceItem } from "@/data/services";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MagneticDualHeading } from "@/components/ui/MagneticDualHeading";
+import { EditorialPill } from "@/components/ui/EditorialPill";
 import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import {
   FlowingWavyStroke,
   AbstractSwirl,
-  StarburstDoodle,
 } from "@/components/ui/Scribbles";
 
 export function ServicesSection() {
@@ -39,12 +39,22 @@ export function ServicesSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeader
-          kicker="Our Capabilities"
-          title="What we bring to the table."
-          subtitle="Four focused disciplines engineered to turn business objectives into high-converting digital realities. No filler, no vague consulting."
-          className="mb-14 sm:mb-18"
-        />
+        <div className="mb-14 sm:mb-18">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
+            Our Disciplines
+          </div>
+
+          <div className="mb-4">
+            <MagneticDualHeading as="h2" className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-sora leading-tight">
+              What we bring to the table.
+            </MagneticDualHeading>
+          </div>
+
+          <p className="text-base sm:text-lg text-[#737373] max-w-2xl font-inter leading-relaxed">
+            Four focused disciplines engineered to turn business objectives into high-converting digital realities. No filler, no vague consulting.
+          </p>
+        </div>
 
         {/* Tab Navigation Pill Strip with generous padding */}
         <div className="flex flex-wrap items-center gap-3 mb-14 pb-4 border-b border-[#E5E5E5]">

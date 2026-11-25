@@ -3,6 +3,8 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { MagneticDualHeading } from "@/components/ui/MagneticDualHeading";
+import { EditorialPill } from "@/components/ui/EditorialPill";
 import { Zap, HeartHandshake, Code2 } from "lucide-react";
 import {
   SketchCircle,
@@ -26,17 +28,17 @@ export function IntroSection() {
     {
       icon: <Zap className="w-5 h-5 text-[#F26A32]" />,
       title: "Youth-Led & Fast-Moving",
-      desc: "No months of boardroom deliberation. We work in nimble weekly sprints to get real products into your customers' hands.",
+      desc: "No months of boardroom deliberation. We work in nimble weekly sprints to get real, working software into your customers' hands.",
     },
     {
       icon: <Code2 className="w-5 h-5 text-[#171717]" />,
       title: "Full-Stack Native",
-      desc: "We don't hand off static Figma files and wish you luck. We engineer the frontend, APIs, and animations from day one.",
+      desc: "We don't hand off static Figma files and wish you luck. We engineer the frontend, APIs, databases, and animations from day one.",
     },
     {
       icon: <HeartHandshake className="w-5 h-5 text-[#F26A32]" />,
       title: "Direct Access to Makers",
-      desc: "You talk directly with the designers and engineers building your work. Zero account managers, zero telephone games.",
+      desc: "You talk directly with the humans designing and coding your work. Zero account managers, zero telephone games.",
     },
   ];
 
@@ -60,12 +62,20 @@ export function IntroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           {/* Left Column: Heading & Philosophy */}
           <div className="lg:col-span-5">
-            <SectionHeader
-              kicker="About The Studio"
-              title="So, who's this Machii?"
-              subtitle="Machii (pronounced maa-chee) is our slang for a trusted collaborator, creative partner, and the person in your corner who gets things done."
-              className="mb-14"
-            />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
+              About The Studio
+            </div>
+
+            <div className="mb-6">
+              <MagneticDualHeading as="h2" className="text-3xl sm:text-5xl font-extrabold font-sora leading-tight">
+                So, who&apos;s this Machii?
+              </MagneticDualHeading>
+            </div>
+
+            <p className="text-base sm:text-lg text-[#737373] leading-relaxed mb-10 font-inter">
+              Machii (pronounced maa-chee) is our slang for a trusted collaborator, creative partner, and the person in your corner who gets things done.
+            </p>
 
             {/* Core Philosophy Highlight Card with Parallax */}
             <motion.div
@@ -84,7 +94,7 @@ export function IntroSection() {
                 <span className="text-[#F26A32]">Ourselves? Not always.&rdquo;</span>
               </blockquote>
               <p className="mt-5 text-sm sm:text-base text-[#737373] leading-relaxed">
-                Because building groundbreaking brands and digital software should feel exciting, collaborative, and human — not stiff or bureaucratic.
+                Because building groundbreaking brands and digital software should feel exciting, collaborative, and deeply human — not like a stiff corporate audit.
               </p>
             </motion.div>
           </div>
@@ -114,24 +124,24 @@ export function IntroSection() {
             </div>
 
             <div className="mb-16">
-              <p className="text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#171717] font-sora leading-[1.2] mb-8">
-                We&apos;re a bunch of creative minds, designers and developers who
-                believe{" "}
-                <SketchCircle className="font-extrabold text-[#171717]">
-                  good ideas
-                </SketchCircle>{" "}
-                deserve{" "}
-                <span className="text-[#F26A32] underline decoration-[#F26A32]/30 decoration-wavy underline-offset-8">
-                  better execution.
-                </span>
+              <p className="text-2xl sm:text-4xl lg:text-5xl font-semibold text-[#171717] font-sora leading-[1.25] mb-8">
+                We believe your business deserves way better than a{" "}
+                <EditorialPill rotate={-2}>$49 WordPress theme</EditorialPill>{" "}
+                stapled together by 37 plugins on life support.
               </p>
-              <p className="text-lg sm:text-xl text-[#737373] leading-relaxed font-inter">
+              <p className="text-lg sm:text-xl text-[#737373] leading-relaxed font-inter mb-6">
                 From shaping your brand identity to building your digital products,
                 we bring creativity and technology together to make things that
-                matter. We bridge the gap between aesthetic sophistication and
+                actually matter. We combine high-taste art direction with
                 hardcore software engineering so you don&apos;t have to juggle five
-                different agencies.
+                different agencies who secretly can&apos;t stand talking to each other.
               </p>
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                <EditorialPill rotate={1.5}>Bespoke code, zero templates</EditorialPill>
+                <EditorialPill rotate={-1}>Caffeine-fueled fullstack</EditorialPill>
+                <EditorialPill rotate={2}>Obsessed with the details</EditorialPill>
+              </div>
             </div>
 
             {/* Feature Highlights Grid with hover micro-interactions */}

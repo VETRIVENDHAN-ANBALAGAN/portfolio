@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site-config";
-import { ArrowUp } from "lucide-react";
+import { KineticWordmark } from "@/components/footer/KineticWordmark";
+import { ArrowUp, Sparkles, Heart } from "lucide-react";
 
 export function Footer() {
   const [istTime, setIstTime] = useState("");
@@ -32,8 +33,13 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-white border-t border-[#E5E5E5] pt-16 pb-12 text-[#171717]">
+    <footer className="bg-white border-t border-[#E5E5E5] pt-16 pb-12 text-[#171717] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Kinetic Wordmark Wave Physics (Two26-inspired) */}
+        <div className="mb-14 pb-8 border-b border-[#E5E5E5]">
+          <KineticWordmark />
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E5E5E5]">
           {/* Brand Info */}
           <div className="md:col-span-5">
@@ -45,11 +51,11 @@ export function Footer() {
                 Brand<span className="text-[#F26A32]">Machii</span>
               </span>
             </div>
-            <p className="text-sm text-[#737373] max-w-sm mb-6 leading-relaxed">
+            <p className="text-sm text-[#737373] max-w-sm mb-6 leading-relaxed font-inter">
               Independent Creative & Technology Studio. Turning ambitious ideas
               into brands, digital experiences and software that actually work.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3F3F3] text-xs font-medium text-[#171717]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F3F3] text-xs font-medium text-[#171717]">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Bengaluru / India Time: {istTime || "IST"}</span>
             </div>
@@ -71,13 +77,21 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="#faq"
+                  className="text-[#737373] hover:text-[#F26A32] transition-colors"
+                >
+                  FAQ & Answers
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Verified Socials & Direct Contact */}
           <div className="md:col-span-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#737373] font-sora mb-4">
-              Direct Contact & Socials
+              Direct Channels & Socials
             </p>
             <div className="space-y-2 text-sm text-[#737373] mb-6">
               <p>
@@ -107,7 +121,7 @@ export function Footer() {
                   href={soc.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-3 py-1.5 rounded-lg bg-[#F3F3F3] hover:bg-[#171717] hover:text-white transition-colors text-xs font-semibold"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#F3F3F3] hover:bg-[#171717] hover:text-white transition-colors text-xs font-semibold"
                 >
                   {soc.name}
                 </a>
@@ -116,12 +130,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Editorial Sign-Off */}
+        {/* Bottom Editorial Sign-Off with Passion */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#737373] text-center sm:text-left">
             &copy; {year} BrandMachii Studio. All rights reserved. &bull;{" "}
             <span className="italic font-medium text-[#171717]">
-              &ldquo;We take ideas seriously. Ourselves? Not always.&rdquo;
+              Made with stubborn passion in India. Collaborating with ambitious humans worldwide.
             </span>
           </p>
 
