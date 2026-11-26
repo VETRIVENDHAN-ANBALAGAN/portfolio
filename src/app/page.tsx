@@ -1,5 +1,7 @@
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/components/hero/HeroSection";
+import { TypewriterReveal } from "@/components/scroll/TypewriterReveal";
+import { DarkProofSlide } from "@/components/scroll/DarkProofSlide";
 import { ShowcaseMarquee } from "@/components/showcase/ShowcaseMarquee";
 import { IntroSection } from "@/components/intro/IntroSection";
 import { ServicesSection } from "@/components/services/ServicesSection";
@@ -20,11 +22,19 @@ export default function Home() {
       {/* Navigation */}
       <Navbar />
 
-      {/* SECTION 01 — HERO (Dedicated 1st Scroll) */}
+      {/* ── SCROLL 1: Cinematic full-bleed Hero ── */}
       <HeroSection />
 
-      {/* SHOWCASE REEL (Two26-inspired Visual Proof Marquee) */}
-      <div id="showcase">
+      {/* ── SCROLL 2: Scroll-locked typographic promise reveal ── */}
+      <TypewriterReveal />
+
+      {/* ── SCROLL 3: Dark cinematic proof moment ── */}
+      <DarkProofSlide />
+
+      {/* ── Light sections resume ── */}
+
+      {/* SHOWCASE REEL */}
+      <div id="showcase" className="bg-white">
         <ShowcaseMarquee />
       </div>
 
