@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Inter } from "next/font/google";
 import "./globals.css";
+import { MotionProvider } from "@/components/providers/MotionProvider";
 
 const sora = Sora({
   variable: "--font-sora",
@@ -64,7 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sora.variable} ${inter.variable} h-full`}>
       <body className="min-h-full flex flex-col bg-white text-[#171717] antialiased selection:bg-[#F26A32] selection:text-white">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

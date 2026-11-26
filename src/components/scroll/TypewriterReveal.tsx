@@ -120,7 +120,7 @@ export function TypewriterReveal() {
 
       {/* Tall scroll container — 500vh of scroll travel */}
       <div
-        id="typewriter"
+        id="promise"
         ref={containerRef}
         style={{ height: "500vh" }}
         className="relative"
@@ -128,7 +128,7 @@ export function TypewriterReveal() {
         {/* Sticky viewport */}
         <motion.div
           style={{ backgroundColor: bg }}
-          className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden"
+          className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden bg-noise"
         >
           {/* Subtle radial glow */}
           <div
@@ -172,9 +172,9 @@ export function TypewriterReveal() {
               size="xl"
             />
 
-            {/* Phrase 2: "things that" */}
+            {/* Phrase 2: "stuff that" */}
             <ScrollPhrase
-              text="things that"
+              text="stuff that"
               scrollYProgress={scrollYProgress}
               inStart={0.18}
               inEnd={0.27}
@@ -195,9 +195,9 @@ export function TypewriterReveal() {
               size="xl"
             />
 
-            {/* Phrase 4: "work." */}
+            {/* Phrase 4: "slaps." */}
             <ScrollPhrase
-              text="work."
+              text="slaps."
               scrollYProgress={scrollYProgress}
               inStart={0.48}
               inEnd={0.57}
@@ -208,7 +208,7 @@ export function TypewriterReveal() {
 
             {/* Phrase 5: Closing witty line */}
             <ScrollPhrase
-              text="Not just 'live'. Actually work."
+              text="Professionally speaking, of course."
               scrollYProgress={scrollYProgress}
               inStart={0.68}
               inEnd={0.76}

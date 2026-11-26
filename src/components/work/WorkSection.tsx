@@ -3,184 +3,148 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { projectsData, ProjectItem } from "@/data/projects";
-import { SectionHeader } from "@/components/ui/SectionHeader";
-import { MagneticDualHeading } from "@/components/ui/MagneticDualHeading";
 import { ProjectModal } from "@/components/work/ProjectModal";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import {
-  UnderlineScribble,
-  FlowingWavyStroke,
-} from "@/components/ui/Scribbles";
 
 export function WorkSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [activeFilter, setActiveFilter] = useState<string>("All");
-
-  const categories = [
-    "All",
-    "E-commerce Solutions",
-    "Personal Branding",
-    "Software Solutions",
-    "Creative & Design",
-  ];
-
-  const filteredProjects =
-    activeFilter === "All"
-      ? projectsData
-      : projectsData.filter((p) => p.category === activeFilter);
-
-  // Parallax Scroll Tracking for Asymmetric Stagger
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-
-  const col1Y = useTransform(scrollYProgress, [0, 1], [30, -50]);
-  const col2Y = useTransform(scrollYProgress, [0, 1], [-20, 50]);
-  const bgStrokeY = useTransform(scrollYProgress, [0, 1], [-80, 80]);
 
   return (
     <section
       id="work"
       ref={containerRef}
-      className="py-36 sm:py-52 bg-white relative border-t border-[#F3F3F3] overflow-hidden"
+      className="py-28 sm:py-40 bg-white relative border-b border-[#E5E5E5] overflow-hidden"
     >
-      {/* Background flowing strokes with parallax */}
-      <motion.div style={{ y: bgStrokeY }} className="absolute inset-0 pointer-events-none">
-        <FlowingWavyStroke className="top-1/4 -left-12 opacity-25" />
-        <FlowingWavyStroke className="bottom-1/4 -right-12 opacity-15 rotate-180" />
-      </motion.div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20">
-          <div className="relative">
+        {/* Section Header */}
+        <div className="mb-20 pb-8 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
               <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
-              Selected Portfolio
+              06 / Selected Work
             </div>
 
-            <div className="mb-4">
-              <MagneticDualHeading as="h2" className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-sora leading-tight">
-                Less talking. More making.
-              </MagneticDualHeading>
-            </div>
-
-            <p className="text-base sm:text-lg text-[#737373] max-w-xl font-inter leading-relaxed">
-              An editorial showcase of digital products, brand identities, and custom software engineered for ambitious founders.
-            </p>
-            <UnderlineScribble className="max-w-xs mt-2 hidden sm:block" />
+            <h2 className="text-4xl sm:text-6xl font-extrabold text-[#171717] font-sora leading-none tracking-tight">
+              Selected Works &bull; <br />
+              <span className="text-[#F26A32]">Real Outcomes.</span>
+            </h2>
           </div>
 
-          {/* Filter Pills */}
-          <div className="mt-8 md:mt-0 flex flex-wrap gap-2.5 items-center">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveFilter(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${
-                  activeFilter === cat
-                    ? "bg-[#171717] text-white shadow-xs"
-                    : "bg-[#F3F3F3] text-[#737373] hover:text-[#171717] hover:bg-[#E5E5E5]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <p className="text-sm sm:text-base text-[#737373] max-w-sm leading-relaxed font-inter sm:text-right">
+            Every project here solved a real business bottleneck with high-taste design and high-performance engineering.
+          </p>
         </div>
 
-        {/* Asymmetric Parallax Project Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-start">
-          {filteredProjects.map((project, idx) => {
+        {/* Stacked Full-Width Editorial Rows */}
+        <div className="flex flex-col divide-y divide-[#E5E5E5]">
+          {projectsData.map((project, idx) => {
             const isEven = idx % 2 === 0;
-            const parallaxStyle = isEven ? col1Y : col2Y;
 
             return (
               <motion.div
                 key={project.id}
-                style={{ y: parallaxStyle }}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6, delay: (idx % 2) * 0.15 }}
-                data-cursor="VIEW"
-                onClick={() => setSelectedProject(project)}
-                className={`group cursor-pointer rounded-3xl bg-[#FAFAFA] border border-[#E5E5E5] overflow-hidden hover:border-[#171717] transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-xl ${
-                  !isEven ? "md:mt-12" : ""
-                }`}
+                viewport={{ once: true, margin: "-10% 0px" }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="py-16 sm:py-24 group relative"
               >
-                {/* Project Visual Banner with Zoom Reveal */}
-                <div className="relative w-full h-72 sm:h-96 overflow-hidden bg-neutral-100">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute top-5 left-5">
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold text-[#171717] shadow-xs">
-                      {project.category}
-                    </span>
-                  </div>
-                  <div className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-[#171717] group-hover:bg-[#F26A32] group-hover:text-white transition-colors shadow-xs">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </div>
-
-                {/* Project Card Content */}
-                <div className="p-8 sm:p-10 flex flex-col justify-between flex-1">
-                  <div>
-                    <div className="flex items-center justify-between text-xs text-[#737373] mb-3">
-                      <span className="font-medium">{project.clientType}</span>
-                      <span className="font-semibold text-[#171717]">{project.year}</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#171717] font-sora group-hover:text-[#F26A32] transition-colors mb-3">
-                      {project.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-[#737373] line-clamp-2 mb-8 font-inter leading-relaxed">
-                      {project.tagline}
-                    </p>
-                  </div>
-
-                  {/* Tags & Action */}
-                  <div className="pt-5 border-t border-[#E5E5E5] flex items-center justify-between">
-                    <div className="flex flex-wrap gap-2">
-                      {project.techStack.slice(0, 3).map((tech, i) => (
-                        <span
-                          key={i}
-                          className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-white border border-[#E5E5E5] text-[#171717]"
-                        >
-                          {tech}
+                <div
+                  className={`grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center ${
+                    !isEven ? "lg:flex-row-reverse" : ""
+                  }`}
+                >
+                  {/* Text Details Column */}
+                  <div className={`lg:col-span-6 flex flex-col justify-between ${!isEven ? "lg:order-2" : ""}`}>
+                    <div>
+                      {/* Big Faint Watermark Number & Category */}
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-xs font-bold uppercase tracking-widest text-[#F26A32] font-sora">
+                          {project.category}
                         </span>
-                      ))}
+                        <span className="text-xs font-semibold text-[#737373]">
+                          {project.year} &bull; {project.clientType}
+                        </span>
+                      </div>
+
+                      <h3
+                        onClick={() => setSelectedProject(project)}
+                        className="text-3xl sm:text-5xl font-extrabold text-[#171717] font-sora tracking-tight leading-tight mb-3 cursor-pointer group-hover:text-[#F26A32] transition-colors"
+                      >
+                        {project.title}
+                      </h3>
+
+                      <p className="text-base sm:text-lg text-[#F26A32] font-sora font-semibold mb-4">
+                        {project.tagline}
+                      </p>
+
+                      <p className="text-sm sm:text-base text-[#737373] font-inter leading-relaxed mb-6">
+                        {project.description}
+                      </p>
+
+                      {/* Verified Impact Pill */}
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#F3F3F3] border border-[#E5E5E5] text-xs font-semibold text-[#171717] mb-6">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>{project.impact}</span>
+                      </div>
+
+                      {/* Deliverables Tags */}
+                      <div className="flex flex-wrap gap-2 mb-8">
+                        {project.deliverables.map((del) => (
+                          <span
+                            key={del}
+                            className="text-[11px] font-medium px-3 py-1 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] text-[#737373]"
+                          >
+                            {del}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <span className="text-xs font-bold text-[#F26A32] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                      View Case Study →
-                    </span>
+
+                    {/* View Button */}
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#171717] text-white hover:bg-[#F26A32] text-xs font-bold uppercase tracking-wider font-sora transition-all shadow-sm group-hover:shadow-md cursor-pointer"
+                      >
+                        <span>Open Case Study</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Media Visual Column */}
+                  <div
+                    onClick={() => setSelectedProject(project)}
+                    className={`lg:col-span-6 cursor-pointer ${!isEven ? "lg:order-1" : ""}`}
+                  >
+                    <div className="relative w-full h-72 sm:h-96 lg:h-[420px] rounded-3xl overflow-hidden border border-[#E5E5E5] bg-[#F3F3F3] group-hover:border-[#F26A32]/50 transition-all duration-500 shadow-xs hover:shadow-xl">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                      <div className="absolute bottom-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#171717] text-xs font-bold font-sora shadow-lg">
+                          Inspect <ArrowUpRight className="w-3.5 h-3.5 text-[#F26A32]" />
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.div>
             );
           })}
         </div>
-
-        {/* Bottom invitation note with scribble */}
-        <div className="mt-24 text-center flex flex-col items-center">
-          <p className="text-sm font-semibold text-[#737373]">
-            Want to see how we&apos;d approach your specific industry?
-          </p>
-          <a
-            href="#contact"
-            className="mt-2 text-base font-bold text-[#171717] hover:text-[#F26A32] underline decoration-[#F26A32] decoration-2 underline-offset-4 transition-colors"
-          >
-            Let&apos;s schedule a 20-minute creative sprint discussion →
-          </a>
-        </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Interactive Case Study Modal Drawer */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

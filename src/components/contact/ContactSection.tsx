@@ -33,7 +33,7 @@ export function ContactSection() {
     <section
       id="contact"
       ref={containerRef}
-      className="py-36 sm:py-52 bg-[#FAFAFA] border-t border-[#F3F3F3] relative overflow-hidden"
+      className="py-28 sm:py-40 bg-[#FAFAFA] border-t border-[#F3F3F3] relative overflow-hidden"
     >
       {/* Background flowing stroke with parallax */}
       <motion.div style={{ y: bgParallax }} className="absolute inset-0 pointer-events-none">
@@ -48,8 +48,8 @@ export function ContactSection() {
               <div className="relative mb-14">
                 <SectionHeader
                   kicker="Get In Touch"
-                  title="So, what are we making together?"
-                  subtitle="Have an idea? A business? A problem that needs solving? We're listening."
+                  title="Got something cooking?"
+                  subtitle="Drop us a line. We respond faster than your agency quotes, and we don't do awkward pitch decks."
                   className="mb-0"
                 />
                 <UnderlineScribble className="max-w-sm -mt-2 hidden sm:block" />

@@ -6,7 +6,7 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { MachiiCharacter } from "@/components/character/MachiiCharacter";
+import { Machii3D } from "@/components/character/Machii3D";
 import { ArrowDown } from "lucide-react";
 
 /* ─── Kinetic letter component ─────────────────────────────────── */
@@ -30,35 +30,6 @@ function KineticLetter({
     >
       {char === " " ? "\u00A0" : char}
     </motion.span>
-  );
-}
-
-/* ─── Floating badge ────────────────────────────────────────────── */
-function FloatingBadge({
-  value,
-  label,
-  delay,
-  className,
-}: {
-  value: string;
-  label: string;
-  delay: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.7, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={`absolute hidden lg:flex flex-col items-center px-5 py-3 rounded-2xl bg-white border border-[#E5E5E5] shadow-sm pointer-events-none ${className}`}
-    >
-      <span className="text-2xl font-extrabold font-sora text-[#171717] leading-none">
-        {value}
-      </span>
-      <span className="text-[10px] font-semibold uppercase tracking-widest text-[#737373] mt-0.5">
-        {label}
-      </span>
-    </motion.div>
   );
 }
 
@@ -173,7 +144,7 @@ export function HeroSection() {
           <div className="lg:col-span-7 relative">
             {/* Headline: Line 1 */}
             <div
-              className="text-[clamp(3.5rem,10vw,9rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
+              className="text-[clamp(4rem,11vw,10.5rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
               style={{ perspective: "600px" }}
             >
               {mounted && line1.map((char, i) => (
@@ -183,7 +154,7 @@ export function HeroSection() {
 
             {/* Headline: Line 2 — with blinking cursor */}
             <div
-              className="text-[clamp(3.5rem,10vw,9rem)] font-extrabold font-sora leading-none tracking-tight overflow-hidden mb-10"
+              className="text-[clamp(4rem,11vw,10.5rem)] font-extrabold font-sora leading-none tracking-tight overflow-hidden mb-10"
               style={{ perspective: "600px" }}
             >
               {mounted &&
@@ -253,21 +224,7 @@ export function HeroSection() {
             transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex items-end justify-center relative"
           >
-            {/* Floating stat badges around Machii */}
-            <FloatingBadge
-              value="4+"
-              label="Projects Delivered"
-              delay={1.1}
-              className="top-6 -left-4 lg:-left-12"
-            />
-            <FloatingBadge
-              value="60fps"
-              label="Or we riot"
-              delay={1.25}
-              className="bottom-16 -right-4 lg:-right-10"
-            />
-
-            <MachiiCharacter />
+            <Machii3D />
           </motion.div>
         </div>
       </motion.div>
@@ -281,7 +238,7 @@ export function HeroSection() {
           className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-10"
         >
           <a
-            href="#typewriter"
+            href="#promise"
             className="group flex items-center justify-between w-full py-4 px-6 rounded-2xl border border-[#E5E5E5] hover:border-[#F26A32]/50 hover:bg-[#FAFAFA] transition-all"
           >
             <div className="flex items-center gap-3">
