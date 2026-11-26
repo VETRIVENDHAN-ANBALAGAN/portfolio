@@ -1,9 +1,23 @@
 "use client";
 
 import React, { useRef, useMemo, Suspense, useEffect, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { MeshDistortMaterial, Float, Trail } from "@react-three/drei";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { MeshDistortMaterial, Float } from "@react-three/drei";
 import * as THREE from "three";
+
+// Suppress known Three.js r187 Clock deprecation notice triggered internally by @react-three/fiber
+if (typeof window !== "undefined") {
+  const origWarn = console.warn;
+  console.warn = (...args: unknown[]) => {
+    if (
+      typeof args[0] === "string" &&
+      args[0].includes("THREE.Clock: This module has been deprecated")
+    ) {
+      return;
+    }
+    origWarn.apply(console, args);
+  };
+}
 
 /* ─── Colour palette ───────────────────────────────────────────── */
 const ORANGE = "#F26A32";

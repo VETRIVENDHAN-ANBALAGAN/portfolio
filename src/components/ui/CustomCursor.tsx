@@ -81,7 +81,7 @@ export function CustomCursor() {
           : isHovered
           ? "rgba(242, 106, 50, 0.25)"
           : "#F26A32",
-        borderColor: isHovered ? "#F26A32" : "transparent",
+        borderColor: isHovered ? "rgba(242, 106, 50, 1)" : "rgba(242, 106, 50, 0)",
         borderWidth: isHovered && !cursorText ? 1.5 : 0,
       }}
       transition={{ duration: 0.18, ease: "easeOut" }}
