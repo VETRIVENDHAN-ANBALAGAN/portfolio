@@ -1,255 +1,166 @@
 "use client";
 
-import React, { useRef, useMemo, Suspense, useEffect, useState } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { MeshDistortMaterial, Float } from "@react-three/drei";
-import * as THREE from "three";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
 
-// Suppress known Three.js r187 Clock deprecation notice triggered internally by @react-three/fiber
-if (typeof window !== "undefined") {
-  const origWarn = console.warn;
-  console.warn = (...args: unknown[]) => {
-    if (
-      typeof args[0] === "string" &&
-      args[0].includes("THREE.Clock: This module has been deprecated")
-    ) {
-      return;
-    }
-    origWarn.apply(console, args);
-  };
-}
+const WITTY_QUOTES = [
+  "Sup! Scroll down — the good stuff is right below.",
+  "Yes, the hoodie is BrandMachii orange. Obviously.",
+  "No 40-slide corporate decks here. Just real craft.",
+  "I don't write TypeScript, but the humans below obsess over it.",
+  "60fps or we riot. Your brand deserves better than a template.",
+];
 
-/* ─── Colour palette ───────────────────────────────────────────── */
-const ORANGE = "#F26A32";
-const NEAR_BLACK = "#171717";
-const WHITE = "#FFFFFF";
-
-/* ─── Mouse reactive hook ──────────────────────────────────────── */
-function useMouse() {
-  const mouse = useRef({ x: 0, y: 0 });
-  useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      mouse.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
-      mouse.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-  return mouse;
-}
-
-/* ─── Orbiting ring ────────────────────────────────────────────── */
-function OrbitRing({
-  radius,
-  tubeRadius,
-  color,
-  speed,
-  tilt,
-}: {
-  radius: number;
-  tubeRadius: number;
-  color: string;
-  speed: number;
-  tilt: number;
-}) {
-  const ref = useRef<THREE.Mesh>(null!);
-  useFrame(({ clock }) => {
-    ref.current.rotation.z = clock.getElapsedTime() * speed;
-  });
-  return (
-    <mesh ref={ref} rotation={[tilt, 0, 0]}>
-      <torusGeometry args={[radius, tubeRadius, 16, 80]} />
-      <meshStandardMaterial
-        color={color}
-        roughness={0.3}
-        metalness={0.6}
-        transparent
-        opacity={0.85}
-      />
-    </mesh>
-  );
-}
-
-/* ─── Floating particle ────────────────────────────────────────── */
-function Particle({
-  position,
-  size,
-  color,
-  speed,
-}: {
-  position: [number, number, number];
-  size: number;
-  color: string;
-  speed: number;
-}) {
-  const ref = useRef<THREE.Mesh>(null!);
-  const phase = useMemo(() => Math.random() * Math.PI * 2, []);
-  useFrame(({ clock }) => {
-    const t = clock.getElapsedTime() * speed + phase;
-    ref.current.position.y = position[1] + Math.sin(t) * 0.15;
-    ref.current.rotation.x = t * 0.4;
-    ref.current.rotation.z = t * 0.3;
-  });
-  return (
-    <mesh ref={ref} position={position}>
-      <octahedronGeometry args={[size, 0]} />
-      <meshStandardMaterial color={color} roughness={0.1} metalness={0.8} />
-    </mesh>
-  );
-}
-
-/* ─── Abstract 3D Head — the Machii entity ─────────────────────── */
-function MachiiHead({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
-  const groupRef = useRef<THREE.Group>(null!);
-  const targetRotation = useRef({ x: 0, y: 0 });
-
-  useFrame(({ clock }) => {
-    // Smooth mouse follow
-    targetRotation.current.x += (mouse.current.y * 0.4 - targetRotation.current.x) * 0.05;
-    targetRotation.current.y += (mouse.current.x * 0.6 - targetRotation.current.y) * 0.05;
-    groupRef.current.rotation.x = targetRotation.current.x;
-    groupRef.current.rotation.y = targetRotation.current.y;
-    // Subtle auto breathe
-    const breathe = Math.sin(clock.getElapsedTime() * 0.8) * 0.015;
-    groupRef.current.scale.setScalar(1 + breathe);
-  });
-
-  return (
-    <group ref={groupRef}>
-      {/* Core head — distorted sphere, white */}
-      <mesh>
-        <icosahedronGeometry args={[1.1, 4]} />
-        <MeshDistortMaterial
-          color={WHITE}
-          distort={0.08}
-          speed={1.5}
-          roughness={0.05}
-          metalness={0.1}
-        />
-      </mesh>
-
-      {/* Orange ring 1 — equatorial */}
-      <OrbitRing radius={1.55} tubeRadius={0.045} color={ORANGE} speed={0.5} tilt={Math.PI / 2.2} />
-      {/* Dark ring 2 — angled */}
-      <OrbitRing radius={1.75} tubeRadius={0.03} color={NEAR_BLACK} speed={-0.3} tilt={Math.PI / 4} />
-      {/* Thin white ring 3 — fast */}
-      <OrbitRing radius={1.35} tubeRadius={0.02} color={WHITE} speed={0.9} tilt={0.1} />
-
-      {/* Eye sockets — dark recessed discs */}
-      <mesh position={[-0.32, 0.22, 0.98]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshStandardMaterial color={NEAR_BLACK} roughness={0.9} />
-      </mesh>
-      <mesh position={[0.32, 0.22, 0.98]}>
-        <circleGeometry args={[0.16, 32]} />
-        <meshStandardMaterial color={NEAR_BLACK} roughness={0.9} />
-      </mesh>
-
-      {/* Eye glows — orange point inside each eye */}
-      <mesh position={[-0.32, 0.22, 1.02]}>
-        <circleGeometry args={[0.07, 32]} />
-        <meshStandardMaterial color={ORANGE} emissive={ORANGE} emissiveIntensity={2} roughness={0} />
-      </mesh>
-      <mesh position={[0.32, 0.22, 1.02]}>
-        <circleGeometry args={[0.07, 32]} />
-        <meshStandardMaterial color={ORANGE} emissive={ORANGE} emissiveIntensity={2} roughness={0} />
-      </mesh>
-
-      {/* Smirk — a slight arc disc */}
-      <mesh position={[0, -0.2, 1.0]} rotation={[0, 0, 0.1]}>
-        <torusGeometry args={[0.22, 0.03, 8, 20, Math.PI]} />
-        <meshStandardMaterial color={NEAR_BLACK} roughness={0.9} />
-      </mesh>
-
-      {/* Floating particles around */}
-      <Particle position={[-2.1, 0.8, 0.2]} size={0.08} color={ORANGE} speed={0.7} />
-      <Particle position={[2.0, -0.6, 0.4]} size={0.06} color={ORANGE} speed={1.1} />
-      <Particle position={[1.4, 1.5, -0.3]} size={0.05} color={NEAR_BLACK} speed={0.9} />
-      <Particle position={[-1.8, -1.2, 0.1]} size={0.07} color={WHITE} speed={0.6} />
-    </group>
-  );
-}
-
-/* ─── Scene wrapper ────────────────────────────────────────────── */
-function Scene({ mouse }: { mouse: React.MutableRefObject<{ x: number; y: number }> }) {
-  return (
-    <>
-      {/* Lighting */}
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[3, 4, 5]} intensity={1.4} color="#ffffff" />
-      <directionalLight position={[-3, -2, -3]} intensity={0.4} color="#F26A32" />
-      <pointLight position={[0, 0, 3]} intensity={0.8} color={ORANGE} distance={6} />
-
-      {/* Float wrapper handles gentle bob */}
-      <Float speed={1.4} rotationIntensity={0.05} floatIntensity={0.4}>
-        <MachiiHead mouse={mouse} />
-      </Float>
-    </>
-  );
-}
-
-/* ─── Static SVG fallback (no WebGL) ──────────────────────────── */
-function StaticFallback() {
-  return (
-    <div className="w-full h-full flex items-center justify-center">
-      <svg viewBox="0 0 200 200" className="w-48 h-48" fill="none">
-        <circle cx="100" cy="100" r="70" fill="#F3F3F3" stroke="#E5E5E5" strokeWidth="2" />
-        <circle cx="78" cy="90" r="10" fill="#171717" />
-        <circle cx="122" cy="90" r="10" fill="#171717" />
-        <circle cx="80" cy="88" r="4" fill="#F26A32" />
-        <circle cx="124" cy="88" r="4" fill="#F26A32" />
-        <path d="M82 118 Q100 128 118 118" stroke="#171717" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="100" cy="100" r="70" stroke="#F26A32" strokeWidth="1.5" strokeDasharray="8 12" opacity="0.4" />
-      </svg>
-    </div>
-  );
-}
-
-/* ─── WebGL capability check ────────────────────────────────────── */
-function useWebGL() {
-  const [supported, setSupported] = useState<boolean | null>(null);
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const ctx =
-        canvas.getContext("webgl2") ||
-        canvas.getContext("webgl") ||
-        canvas.getContext("experimental-webgl");
-      setSupported(!!ctx);
-    } catch {
-      setSupported(false);
-    }
-  }, []);
-  return supported;
-}
-
-/* ─── Exported component ────────────────────────────────────────── */
 export function Machii3D({ className = "" }: { className?: string }) {
-  const mouse = useMouse();
-  const webgl = useWebGL();
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [isPressed, setIsPressed] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20, mass: 0.6 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20, mass: 0.6 });
+
+  const rotateY = useTransform(smoothX, [-1, 1], [-12, 12]);
+  const rotateX = useTransform(smoothY, [-1, 1], [10, -10]);
+  const haloX = useTransform(smoothX, [-1, 1], [14, -14]);
+  const haloY = useTransform(smoothY, [-1, 1], [10, -10]);
+
+  useEffect(() => {
+    const isPointerFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!isPointerFine) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+      mouseX.set(x);
+      mouseY.set(y);
+    };
+
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, [mouseX, mouseY]);
+
+  const handleCycleQuote = () => {
+    setIsPressed(true);
+    setQuoteIndex((prev) => (prev + 1) % WITTY_QUOTES.length);
+    setTimeout(() => setIsPressed(false), 180);
+  };
 
   return (
-    <div className={`relative select-none ${className}`} style={{ width: "100%", height: "420px" }}>
-      {webgl === false ? (
-        <StaticFallback />
-      ) : webgl === true ? (
-        <Canvas
-          camera={{ position: [0, 0, 4.5], fov: 42 }}
-          gl={{ antialias: true, alpha: true }}
-          style={{ background: "transparent" }}
-          dpr={[1, 1.5]}
-        >
-          <Suspense fallback={null}>
-            <Scene mouse={mouse} />
-          </Suspense>
-        </Canvas>
-      ) : null /* still detecting */ }
+    <div
+      className={`relative flex flex-col items-center justify-center select-none w-full max-w-[460px] mx-auto ${className}`}
+      style={{ perspective: "1100px" }}
+    >
+      {/* Interactive Speech Bubble near Machii's pointing hand */}
+      <div className="mb-3 sm:mb-2 lg:absolute lg:-top-5 lg:-right-2 z-30 max-w-[260px] sm:max-w-[280px]">
+        <AnimatePresence mode="wait">
+          <motion.button
+            key={quoteIndex}
+            type="button"
+            onClick={handleCycleQuote}
+            initial={{ opacity: 0, y: 8, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.96 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="text-left px-4 py-2.5 rounded-2xl bg-white border border-[#E5E5E5] hover:border-[#F26A32] shadow-md text-xs font-semibold text-[#171717] font-sora flex items-start gap-2 group cursor-pointer transition-colors relative"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#F26A32] mt-1 shrink-0" />
+            <span className="leading-snug">
+              &ldquo;{WITTY_QUOTES[quoteIndex]}&rdquo;
+              <span className="block text-[10px] font-normal text-[#737373] group-hover:text-[#F26A32] mt-0.5 transition-colors">
+                Tap Machii for another thought
+              </span>
+            </span>
+          </motion.button>
+        </AnimatePresence>
+      </div>
 
-      {/* Witty label underneath */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 backdrop-blur-sm border border-[#E5E5E5] text-[11px] font-semibold text-[#171717] font-sora shadow-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32] animate-pulse" />
-          Machii · Head of Vibes & No-Nonsense
+      {/* 3D Interactive Stage */}
+      <motion.div
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+        }}
+        animate={{
+          scale: isPressed ? 0.96 : 1,
+        }}
+        transition={{ duration: 0.18, ease: "easeOut" }}
+        onClick={handleCycleQuote}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleCycleQuote();
+          }
+        }}
+        aria-label="Interactive 3D Machii character — click to cycle quotes"
+        className="relative flex items-center justify-center cursor-pointer group focus:outline-none"
+      >
+        {/* Back 3D Depth Layer: Brand Orange Studio Halo */}
+        <motion.div
+          style={{
+            x: haloX,
+            y: haloY,
+            transform: "translateZ(-40px)",
+          }}
+          className="absolute inset-0 flex items-center justify-center pointer-events-none"
+        >
+          <div className="w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] lg:w-[370px] lg:h-[370px] rounded-full bg-[#FFF2EC] border border-[#F26A32]/20 relative flex items-center justify-center">
+            <div className="w-[108%] h-[108%] rounded-full border border-dashed border-[#F26A32]/30" />
+          </div>
+        </motion.div>
+
+        {/* Middle 3D Layer: Floating 3D Character */}
+        <motion.div
+          animate={{ y: [0, -10, 0] }}
+          transition={{
+            repeat: Infinity,
+            duration: 4.5,
+            ease: "easeInOut",
+          }}
+          style={{ transform: "translateZ(20px)" }}
+          className="relative z-10 flex flex-col items-center"
+        >
+          <Image
+            src="/machii-character.png"
+            width={563}
+            height={833}
+            preload={true}
+            alt="Machii — BrandMachii 3D Mascot in brand orange hoodie and sneakers"
+            className="w-auto h-[350px] sm:h-[420px] lg:h-[480px] object-contain drop-shadow-[0_22px_36px_rgba(23,23,23,0.14)] group-hover:drop-shadow-[0_28px_44px_rgba(242,106,50,0.22)] transition-all duration-300"
+          />
+        </motion.div>
+
+        {/* Ground Contact Shadow */}
+        <motion.div
+          animate={{
+            scaleX: [1, 0.9, 1],
+            opacity: [0.22, 0.14, 0.22],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 4.5,
+            ease: "easeInOut",
+          }}
+          className="absolute -bottom-2 w-48 sm:w-56 h-5 rounded-full bg-[#171717] blur-md pointer-events-none"
+        />
+      </motion.div>
+
+      {/* Studio Mascot Badge */}
+      <div className="mt-4 relative z-20">
+        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F3F3] border border-[#E5E5E5] text-[11px] font-semibold text-[#171717] font-sora shadow-xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
+          Machii &bull; Head of Vibes &amp; No-Nonsense
         </span>
       </div>
     </div>

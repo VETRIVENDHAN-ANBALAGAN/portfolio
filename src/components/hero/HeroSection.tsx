@@ -122,7 +122,7 @@ export function HeroSection() {
       {/* ── MAIN CONTENT ── */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-8 relative z-10"
+        className="flex-1 flex flex-col justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 sm:pt-28 pb-6 relative z-10"
       >
         {/* Studio label */}
         {mounted && (
@@ -130,7 +130,7 @@ export function HeroSection() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex items-center gap-3 mb-10"
+            className="flex items-center gap-3 mb-6 sm:mb-8"
           >
             <span className="w-8 h-px bg-[#F26A32]" />
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F26A32] font-sora">
@@ -139,12 +139,12 @@ export function HeroSection() {
           </motion.div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* Left: Giant typographic headline */}
           <div className="lg:col-span-7 relative">
             {/* Headline: Line 1 */}
             <div
-              className="text-[clamp(4rem,11vw,10.5rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
+              className="text-[clamp(3.25rem,9.5vw,9rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
               style={{ perspective: "600px" }}
             >
               {mounted && line1.map((char, i) => (
@@ -154,7 +154,7 @@ export function HeroSection() {
 
             {/* Headline: Line 2 — with blinking cursor */}
             <div
-              className="text-[clamp(4rem,11vw,10.5rem)] font-extrabold font-sora leading-none tracking-tight overflow-hidden mb-10"
+              className="text-[clamp(3.25rem,9.5vw,9rem)] font-extrabold font-sora leading-none tracking-tight overflow-hidden mb-8"
               style={{ perspective: "600px" }}
             >
               {mounted &&
@@ -216,13 +216,13 @@ export function HeroSection() {
             )}
           </div>
 
-          {/* Right: Machii character — large, dominating */}
+          {/* Right: Machii character — 3D mascot anchor */}
           <motion.div
             style={{ y: characterY }}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex items-end justify-center relative"
+            initial={{ opacity: 0, scale: 0.88, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex items-center justify-center relative pt-4 lg:pt-0"
           >
             <Machii3D />
           </motion.div>
