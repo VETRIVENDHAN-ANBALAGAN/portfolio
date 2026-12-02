@@ -91,7 +91,7 @@ function MeetMachiiBlackIntro() {
           <div className="flex items-center gap-3">
             <span className="w-8 h-px bg-[#F26A32]" />
             <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#F26A32] font-sora">
-              08 / The Humans
+              07 / The Humans
             </span>
           </div>
           <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-white/30">

@@ -50,14 +50,10 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right CTA / Status */}
-        <div className="hidden lg:flex items-center gap-4">
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F3F3] text-xs font-medium text-[#171717]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            Taking Q1/Q2 Projects
-          </div>
+        {/* Right CTA */}
+        <div className="hidden lg:flex items-center">
           <MagneticButton href="#contact">
-            <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-[#F26A32] transition-colors shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-white text-xs font-semibold hover:bg-[#F26A32] transition-colors shadow-xs">
               Let&apos;s Talk <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </MagneticButton>

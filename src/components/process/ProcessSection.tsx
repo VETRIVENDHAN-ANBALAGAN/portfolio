@@ -27,9 +27,11 @@ export function ProcessSection() {
         {/* Header */}
         <div className="mb-16 sm:mb-20 pb-8 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
-              07 / Methodology
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-[#F26A32]" />
+              <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#F26A32] font-sora">
+                06 / Methodology
+              </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-extrabold text-[#171717] font-sora leading-none tracking-tight">
@@ -66,7 +68,11 @@ export function ProcessSection() {
                   >
                     PHASE 0{step.step}
                   </span>
-                  {isActive && <span className="w-2 h-2 rounded-full bg-[#F26A32] animate-pulse" />}
+                  {isActive && (
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#F26A32]">
+                      Active
+                    </span>
+                  )}
                 </div>
 
                 <h4 className="font-extrabold text-xl font-sora mb-1">

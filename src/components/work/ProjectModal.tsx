@@ -77,22 +77,22 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <p>{project.description}</p>
             </div>
 
-            {/* Metrics & Impact */}
+            {/* Scope & Build Status */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] mb-8">
               <div>
                 <span className="text-xs font-semibold text-[#737373] uppercase tracking-wider block mb-1">
-                  Outcome & Verification
+                  Engagement Scope
                 </span>
                 <p className="text-base font-bold text-[#171717] font-sora">
-                  {project.impact}
+                  {project.scopeSummary}
                 </p>
               </div>
               <div>
                 <span className="text-xs font-semibold text-[#737373] uppercase tracking-wider block mb-1">
-                  Case Study Status
+                  Showcase Format
                 </span>
                 <p className="text-sm font-semibold text-[#F26A32]">
-                  {project.verifiedStatus}
+                  {project.statusLabel}
                 </p>
               </div>
             </div>

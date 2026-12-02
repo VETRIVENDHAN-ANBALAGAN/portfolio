@@ -55,10 +55,9 @@ export function Footer() {
               Independent Creative & Technology Studio. Turning ambitious ideas
               into brands, digital experiences and software that actually work.
             </p>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3F3F3] text-xs font-medium text-[#171717]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Bengaluru / India Time: {istTime || "IST"}</span>
-            </div>
+            <p className="text-xs font-mono uppercase tracking-wider text-[#737373]">
+              Bengaluru / India Time &middot; {istTime || "IST"}
+            </p>
           </div>
 
           {/* Quick Sitemap Links */}

@@ -1,8 +1,6 @@
 import { Navbar } from "@/components/navigation/Navbar";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { TypewriterReveal } from "@/components/scroll/TypewriterReveal";
-import { DarkProofSlide } from "@/components/scroll/DarkProofSlide";
-import { ShowcaseMarquee } from "@/components/showcase/ShowcaseMarquee";
 import { IntroSection } from "@/components/intro/IntroSection";
 import { ServicesSection } from "@/components/services/ServicesSection";
 import { WorkSection } from "@/components/work/WorkSection";
@@ -28,38 +26,30 @@ export default function Home() {
       {/* ── SCROLL 2: Scroll-locked typographic promise reveal ── */}
       <TypewriterReveal />
 
-      {/* ── SCROLL 3: Dark cinematic proof moment ── */}
-      <DarkProofSlide />
+      {/* ── SCROLL 3: Interactive 3D Concave Works Carousel ── */}
+      <WorkSection />
 
       {/* ── Light sections resume ── */}
 
-      {/* SHOWCASE REEL */}
-      <div id="showcase" className="bg-white">
-        <ShowcaseMarquee />
-      </div>
-
-      {/* SECTION 02 — INTRODUCTION */}
+      {/* SECTION 04 — INTRODUCTION */}
       <IntroSection />
 
-      {/* SECTION 03 — SERVICES */}
+      {/* SECTION 05 — SERVICES */}
       <ServicesSection />
 
-      {/* SECTION 04 — SELECTED WORK */}
-      <WorkSection />
-
-      {/* SECTION 05 — OUR PROCESS */}
+      {/* SECTION 06 — OUR PROCESS */}
       <ProcessSection />
 
-      {/* SECTION 06 — THE TEAM */}
+      {/* SECTION 07 — MEET THE MACHIIS */}
       <TeamSection />
 
-      {/* SECTION 07 — WITTY FAQ & COFFEE MACHII CAMEO */}
+      {/* SECTION 08 — FAQ & COFFEE MACHII CAMEO */}
       <FAQSection />
 
-      {/* SECTION 08 — CONTACT */}
+      {/* SECTION 09 — CONTACT */}
       <ContactSection />
 
-      {/* SECTION 09 — FOOTER & KINETIC WORDMARK */}
+      {/* SECTION 10 — FOOTER & KINETIC WORDMARK */}
       <Footer />
     </main>
   );

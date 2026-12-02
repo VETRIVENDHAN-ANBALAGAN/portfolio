@@ -54,9 +54,11 @@ export function IntroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Sticky Editorial Column */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-6 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
-              04 / The Studio
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-6 h-px bg-[#F26A32]" />
+              <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#F26A32] font-sora">
+                04 / The Studio
+              </span>
             </div>
 
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#171717] font-sora leading-tight tracking-tight mb-8">

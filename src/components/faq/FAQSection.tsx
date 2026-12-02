@@ -48,9 +48,11 @@ export function FAQSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           {/* Left Column: Heading & Mascot Cameo */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
-              FAQ & Clear Answers
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-[#F26A32]" />
+              <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#F26A32] font-sora">
+                08 / FAQ &amp; Answers
+              </span>
             </div>
 
             <div className="mb-6">

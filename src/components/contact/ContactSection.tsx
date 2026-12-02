@@ -47,7 +47,7 @@ export function ContactSection() {
             <div>
               <div className="relative mb-14">
                 <SectionHeader
-                  kicker="Get In Touch"
+                  kicker="09 / Get In Touch"
                   title="Got something cooking?"
                   subtitle="Drop us a line. We respond faster than your agency quotes, and we don't do awkward pitch decks."
                   className="mb-0"

@@ -18,9 +18,11 @@ export function ServicesSection() {
         {/* Section Header */}
         <div className="mb-16 sm:mb-20 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 pb-8 border-b border-[#E5E5E5]">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 mb-4 rounded-full bg-[#FFF2EC] border border-[#F26A32]/25 text-[#F26A32] text-xs font-semibold tracking-wider uppercase font-sora">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F26A32]" />
-              05 / Disciplines
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-6 h-px bg-[#F26A32]" />
+              <span className="text-xs font-bold tracking-[0.22em] uppercase text-[#F26A32] font-sora">
+                05 / Disciplines
+              </span>
             </div>
 
             <h2 className="text-4xl sm:text-6xl font-extrabold text-[#171717] font-sora leading-none tracking-tight">
@@ -114,7 +116,7 @@ export function ServicesSection() {
                           {/* Deliverables Column */}
                           <div>
                             <div className="flex items-center gap-2 mb-4 text-xs font-bold uppercase tracking-wider text-[#171717] font-sora">
-                              <span className="w-2 h-2 rounded-full bg-[#F26A32]" />
+                              <span className="w-4 h-px bg-[#F26A32]" />
                               <span>Tangible Deliverables</span>
                             </div>
                             <ul className="flex flex-col gap-2.5">
