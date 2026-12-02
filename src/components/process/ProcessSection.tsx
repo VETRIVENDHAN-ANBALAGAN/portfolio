@@ -21,7 +21,7 @@ export function ProcessSection() {
     <section
       id="process"
       ref={containerRef}
-      className="py-28 sm:py-40 bg-[#FAFAFA] border-b border-[#E5E5E5] relative overflow-hidden select-none"
+      className="py-28 sm:py-40 bg-white border-b border-[#E5E5E5] relative overflow-hidden select-none"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
