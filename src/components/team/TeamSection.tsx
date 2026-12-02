@@ -143,7 +143,7 @@ function MeetMachiiBlackIntro() {
           className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 pt-5"
         >
           <p className="text-xs sm:text-sm text-white/65 font-inter max-w-xl">
-            Direct access to the designers &amp; engineers building your product &mdash; one Machii live in the frame, seven seats reserved for upcoming crew.
+            Direct access to the designers &amp; engineers building your product &mdash; four Machiis live in the frame, four seats reserved for upcoming crew.
           </p>
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F26A32] font-sora shrink-0">
             Enter Roster <ArrowDown className="w-3.5 h-3.5" />
@@ -167,9 +167,9 @@ export function TeamSection() {
       {/* Isolated Black Scroll-Reveal Intro */}
       <MeetMachiiBlackIntro />
 
-      {/* Full-Screen 8-Card Roster Wall (1 Uploaded Machii + 7 Empty Dummy Cards) */}
+      {/* Full-Screen 8-Card Roster Wall (Card 01 + 2 Empty + 3 Team Members + 2 Empty) */}
       <div className="w-full min-h-screen bg-white pt-20 pb-4 px-3 sm:pt-22 sm:pb-5 sm:px-5 lg:px-6 flex">
-        <div className="w-full min-h-[calc(100vh-6rem)] sm:min-h-[calc(100vh-6.75rem)] grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4">
+        <div className="w-full lg:min-h-[calc(100vh-6.75rem)] grid grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-3 sm:gap-4">
           {teamData.map((member, idx) =>
             member.isFilled && member.image ? (
               <motion.div
@@ -178,15 +178,15 @@ export function TeamSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-5%" }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative w-full min-h-[290px] sm:min-h-[400px] lg:min-h-0 rounded-2xl sm:rounded-3xl bg-white border border-[#E5E5E5] hover:border-[#F26A32] overflow-hidden group shadow-xs hover:shadow-xl transition-all duration-300"
+                className="relative w-full aspect-[4/5] lg:aspect-auto lg:min-h-0 rounded-2xl sm:rounded-3xl bg-white border border-[#E5E5E5] hover:border-[#F26A32] overflow-hidden group shadow-xs hover:shadow-xl transition-all duration-300"
               >
-                {/* Uploaded Portrait (with built-in #F26A32 circle) */}
+                {/* Shoulder-Level Cropped Studio Portrait */}
                 <Image
                   src={member.image}
                   alt={member.name}
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  className="object-cover object-[50%_15%] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
 
                 {/* Top Index Pill */}
@@ -217,7 +217,7 @@ export function TeamSection() {
                   delay: Math.min(idx * 0.05, 0.35),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative w-full min-h-[290px] sm:min-h-[400px] lg:min-h-0 rounded-2xl sm:rounded-3xl bg-[#F7F7F7] border border-dashed border-[#DCDCDC] hover:border-[#F26A32]/50 hover:bg-[#FFF9F6] transition-all duration-300 p-4 sm:p-6 flex flex-col justify-between group"
+                className="relative w-full aspect-[4/5] lg:aspect-auto lg:min-h-0 rounded-2xl sm:rounded-3xl bg-[#F7F7F7] border border-dashed border-[#DCDCDC] hover:border-[#F26A32]/50 hover:bg-[#FFF9F6] transition-all duration-300 p-4 sm:p-6 flex flex-col justify-between group"
               >
                 {/* Top Slot Number */}
                 <div className="flex items-center justify-between">
