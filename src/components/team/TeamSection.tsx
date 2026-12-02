@@ -137,15 +137,15 @@ function MeetMachiiBlackIntro() {
           </motion.div>
         </div>
 
-        {/* Bottom Prompt Pulling into Full-Screen Cards */}
+        {/* Bottom Prompt Pulling into Full-Screen Cards (Supporting Hierarchy) */}
         <motion.div
           style={{ opacity: footerOpacity, y: footerY }}
-          className="relative z-10 flex items-center justify-between border-t border-white/10 pt-5"
+          className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 pt-5"
         >
-          <p className="text-xs sm:text-sm text-white/60 font-inter">
-            One Machii in the frame. Seven more seats reserved.
+          <p className="text-xs sm:text-sm text-white/65 font-inter max-w-xl">
+            Direct access to the designers &amp; engineers building your product &mdash; one Machii live in the frame, seven seats reserved for upcoming crew.
           </p>
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F26A32] font-sora">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F26A32] font-sora shrink-0">
             Enter Roster <ArrowDown className="w-3.5 h-3.5" />
           </span>
         </motion.div>

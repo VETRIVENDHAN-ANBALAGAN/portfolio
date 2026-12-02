@@ -3,27 +3,27 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-/* ─── Single phrase block revealed at a scroll threshold ────────── */
+/* ─── Single phrase block with crisp supporting hierarchy subtitle ─── */
 interface PhraseProps {
   text: string;
+  caption: string;
   scrollYProgress: ReturnType<typeof useScroll>["scrollYProgress"];
   inStart: number;
   inEnd: number;
   outStart: number;
   outEnd: number;
   accent?: boolean;
-  size?: "xl" | "lg" | "sm";
 }
 
 function ScrollPhrase({
   text,
+  caption,
   scrollYProgress,
   inStart,
   inEnd,
   outStart,
   outEnd,
   accent = false,
-  size = "xl",
 }: PhraseProps) {
   const opacity = useTransform(
     scrollYProgress,
@@ -33,28 +33,24 @@ function ScrollPhrase({
   const y = useTransform(
     scrollYProgress,
     [inStart, inEnd, outStart, outEnd],
-    [60, 0, 0, -60]
+    [48, 0, 0, -40]
   );
-  const skewX = useTransform(
-    scrollYProgress,
-    [inStart, inEnd],
-    [4, 0]
-  );
-
-  const sizeClasses = {
-    xl: "text-[clamp(3rem,8vw,8rem)] font-extrabold leading-[0.95] tracking-tight",
-    lg: "text-[clamp(2rem,5vw,5rem)] font-bold leading-[1.1] tracking-tight",
-    sm: "text-[clamp(1rem,2.5vw,2rem)] font-semibold leading-relaxed tracking-normal",
-  };
 
   return (
     <motion.div
-      style={{ opacity, y, skewX }}
-      className={`font-sora ${sizeClasses[size]} ${
-        accent ? "text-[#F26A32]" : "text-white"
-      } pointer-events-none select-none`}
+      style={{ opacity, y }}
+      className="flex flex-col lg:flex-row lg:items-baseline lg:justify-between gap-2 lg:gap-8 py-2.5 sm:py-3 border-b border-white/10 pointer-events-none select-none"
     >
-      {text}
+      <div
+        className={`font-sora text-[clamp(2.4rem,6.5vw,6.25rem)] font-extrabold leading-[0.95] tracking-tight ${
+          accent ? "text-[#F26A32]" : "text-white"
+        }`}
+      >
+        {text}
+      </div>
+      <p className="text-xs sm:text-sm text-white/60 font-inter max-w-xs lg:text-right shrink-0">
+        {caption}
+      </p>
     </motion.div>
   );
 }
@@ -87,7 +83,7 @@ function SideLabel({
       className="fixed left-6 bottom-16 hidden lg:flex items-center gap-3 z-40 pointer-events-none"
     >
       <span
-        className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40"
+        className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45"
         style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
       >
         Keep scrolling
@@ -106,10 +102,9 @@ export function TypewriterReveal() {
     offset: ["start start", "end end"],
   });
 
-  // Background shifts from near-black → very dark → dark-orange tinted
   const bg = useTransform(
     scrollYProgress,
-    [0, 0.4, 0.8],
+    [0, 0.45, 0.85],
     ["#111111", "#0F0F0F", "#120A04"]
   );
 
@@ -118,124 +113,100 @@ export function TypewriterReveal() {
       <ProgressBar scrollYProgress={scrollYProgress} />
       <SideLabel scrollYProgress={scrollYProgress} />
 
-      {/* Tall scroll container — 500vh of scroll travel */}
+      {/* Snappy 300vh pinned scroll runway */}
       <div
         id="promise"
         ref={containerRef}
-        style={{ height: "500vh" }}
+        style={{ height: "300vh" }}
         className="relative"
       >
-        {/* Sticky viewport */}
         <motion.div
           style={{ backgroundColor: bg }}
-          className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden bg-noise"
+          className="sticky top-0 h-screen flex flex-col justify-between px-4 sm:px-8 lg:px-12 py-16 sm:py-20 overflow-hidden bg-noise"
         >
           {/* Subtle radial glow */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(242,106,50,0.07) 0%, transparent 70%)",
+                "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(242,106,50,0.08) 0%, transparent 70%)",
             }}
           />
 
-          {/* Low-opacity scribble lines */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-5"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="xMidYMid slice"
+          {/* Top Hierarchy Header */}
+          <motion.div
+            style={{
+              opacity: useTransform(scrollYProgress, [0.02, 0.1], [0, 1]),
+            }}
+            className="max-w-6xl mx-auto w-full flex items-center justify-between pt-6 relative z-10 pointer-events-none"
           >
-            <path
-              d="M-100 450 Q300 300 720 450 T1540 450"
-              stroke="#F26A32"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M-100 530 Q400 380 720 530 T1540 530"
-              stroke="#F26A32"
-              strokeWidth="1"
-              fill="none"
-            />
-          </svg>
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-[#F26A32]" />
+              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#F26A32] font-sora">
+                02 / Studio Standard
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-white/45 hidden sm:block">
+              Design + Engineering under one roof
+            </span>
+          </motion.div>
 
-          {/* Content stack — each phrase fades in/out as scroll progresses */}
-          <div className="max-w-5xl mx-auto px-6 sm:px-10 w-full text-left relative z-10">
-            {/* Phrase 1: "We build" (early) */}
+          {/* Structured Display + Supporting Captions Stack */}
+          <div className="max-w-6xl mx-auto w-full my-auto relative z-10 border-t border-white/10">
             <ScrollPhrase
-              text="We build"
+              text="Brand identity"
+              caption="Visual systems, typography & positioning designed to stick."
               scrollYProgress={scrollYProgress}
-              inStart={0.03}
-              inEnd={0.12}
-              outStart={0.2}
-              outEnd={0.28}
-              size="xl"
+              inStart={0.04}
+              inEnd={0.14}
+              outStart={0.82}
+              outEnd={0.94}
             />
 
-            {/* Phrase 2: "stuff that" */}
             <ScrollPhrase
-              text="stuff that"
+              text="Custom software"
+              caption="POS platforms, storefronts & web apps built for daily operations."
               scrollYProgress={scrollYProgress}
               inStart={0.18}
-              inEnd={0.27}
-              outStart={0.35}
-              outEnd={0.43}
-              size="xl"
+              inEnd={0.3}
+              outStart={0.82}
+              outEnd={0.94}
             />
 
-            {/* Phrase 3: "actually" in orange */}
             <ScrollPhrase
-              text="actually"
+              text="built to perform."
+              caption="Next.js, TypeScript & full source-code ownership included."
               scrollYProgress={scrollYProgress}
-              inStart={0.33}
-              inEnd={0.42}
-              outStart={0.5}
-              outEnd={0.58}
+              inStart={0.34}
+              inEnd={0.48}
+              outStart={0.84}
+              outEnd={0.96}
               accent={true}
-              size="xl"
             />
 
-            {/* Phrase 4: "slaps." */}
             <ScrollPhrase
-              text="slaps."
+              text="Zero fluff."
+              caption="Direct maker communication and weekly live staging links."
               scrollYProgress={scrollYProgress}
-              inStart={0.48}
-              inEnd={0.57}
-              outStart={0.65}
-              outEnd={0.72}
-              size="xl"
-            />
-
-            {/* Phrase 5: Closing witty line */}
-            <ScrollPhrase
-              text="Professionally speaking, of course."
-              scrollYProgress={scrollYProgress}
-              inStart={0.68}
-              inEnd={0.76}
-              outStart={0.88}
-              outEnd={0.95}
-              size="sm"
+              inStart={0.52}
+              inEnd={0.66}
+              outStart={0.86}
+              outEnd={0.98}
             />
           </div>
 
-          {/* Corner accent: chapter number */}
+          {/* Bottom Anchor Cue */}
           <motion.div
             style={{
-              opacity: useTransform(scrollYProgress, [0.05, 0.12], [0, 1]),
+              opacity: useTransform(scrollYProgress, [0.55, 0.72, 0.9, 1], [0, 1, 1, 0]),
             }}
-            className="absolute top-10 right-8 sm:right-16 text-[10px] font-bold tracking-[0.25em] uppercase text-white/25 font-sora pointer-events-none"
+            className="max-w-6xl mx-auto w-full flex items-center justify-between text-xs text-white/45 font-inter relative z-10 pointer-events-none"
           >
-            02 / The Promise
+            <span>Next up: software &amp; systems we build</span>
+            <span className="font-sora font-semibold text-[#F26A32]">
+              Scroll to products &darr;
+            </span>
           </motion.div>
-
-          {/* Orange dot accent, bottom-right */}
-          <motion.div
-            style={{
-              scale: useTransform(scrollYProgress, [0.3, 0.5], [0, 1]),
-              opacity: useTransform(scrollYProgress, [0.3, 0.5, 0.85, 0.95], [0, 1, 1, 0]),
-            }}
-            className="absolute bottom-12 right-12 w-16 h-16 rounded-full bg-[#F26A32] opacity-80 pointer-events-none"
-          />
         </motion.div>
       </div>
     </>
