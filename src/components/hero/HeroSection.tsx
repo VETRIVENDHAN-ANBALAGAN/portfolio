@@ -111,7 +111,7 @@ export function HeroSection() {
       {/* Large decorative orange arc — right side */}
       <OrangeArc />
 
-      {/* Thin horizontal rule at top */}
+      {/* Thin horizontal rule at top (editorial feel) */}
       <motion.div
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
@@ -134,17 +134,17 @@ export function HeroSection() {
           >
             <span className="w-8 h-px bg-[#F26A32]" />
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F26A32] font-sora">
-              Independent Creative &amp; Technology Studio
+              Independent Creative & Technology Studio
             </span>
           </motion.div>
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          {/* Left: Giant typographic headline + structured hierarchy */}
+          {/* Left: Giant typographic headline */}
           <div className="lg:col-span-7 relative">
             {/* Headline: Line 1 */}
             <div
-              className="text-[clamp(3.25rem,9vw,8.5rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
+              className="text-[clamp(3.25rem,9.5vw,9rem)] font-extrabold font-sora leading-none tracking-tight text-[#171717] overflow-hidden mb-1"
               style={{ perspective: "600px" }}
             >
               {mounted && line1.map((char, i) => (
@@ -152,9 +152,9 @@ export function HeroSection() {
               ))}
             </div>
 
-            {/* Headline: Line 2 — accented brand focus + blinking cursor */}
+            {/* Headline: Line 2 — with blinking cursor */}
             <div
-              className="text-[clamp(3.25rem,9vw,8.5rem)] font-extrabold font-sora leading-none tracking-tight text-[#F26A32] overflow-hidden mb-7"
+              className="text-[clamp(3.25rem,9.5vw,9rem)] font-extrabold font-sora leading-none tracking-tight overflow-hidden mb-8"
               style={{ perspective: "600px" }}
             >
               {mounted &&
@@ -166,7 +166,7 @@ export function HeroSection() {
                   />
                 ))}
               <span
-                className="inline-block w-[0.12em] h-[0.85em] bg-[#171717] ml-1 align-middle"
+                className="inline-block w-[0.12em] h-[0.85em] bg-[#F26A32] ml-1 align-middle"
                 style={{
                   animation: "blink 1s step-end infinite",
                 }}
@@ -179,7 +179,7 @@ export function HeroSection() {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.85 }}
-                className="text-base sm:text-xl text-[#737373] leading-relaxed max-w-lg mb-8 font-inter"
+                className="text-base sm:text-xl text-[#737373] leading-relaxed max-w-lg mb-10 font-inter"
               >
                 We turn ambitious ideas into brands, digital experiences and
                 software that actually work.{" "}
@@ -212,41 +212,6 @@ export function HeroSection() {
                 >
                   See the work
                 </a>
-              </motion.div>
-            )}
-
-            {/* Supporting Information Hierarchy: Capabilities & Working Model */}
-            {mounted && (
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 1.1 }}
-                className="mt-8 pt-6 border-t border-[#E5E5E5] grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl"
-              >
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#737373] font-sora mb-1">
-                    What We Ship
-                  </p>
-                  <p className="text-xs font-semibold text-[#171717] font-inter">
-                    POS, Web Apps &amp; Brand Systems
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#737373] font-sora mb-1">
-                    How We Work
-                  </p>
-                  <p className="text-xs font-semibold text-[#171717] font-inter">
-                    Weekly live staged builds
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#737373] font-sora mb-1">
-                    Base &amp; Reach
-                  </p>
-                  <p className="text-xs font-semibold text-[#171717] font-inter">
-                    India &middot; Clients Worldwide
-                  </p>
-                </div>
               </motion.div>
             )}
           </div>
